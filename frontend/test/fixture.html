@@ -1,11 +1,12 @@
 <!doctype html><html lang="fr"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TEST ISOLÉ — Portfolio</title><body data-profile="dev"><div id="root"></div><script type="module">
 if (import.meta.env.MODE !== 'test') throw new Error('Fixtures réservées au serveur test sur le port 5174.');
 const { referenceProjects } = await import('../../shared/projects.js');
+const { publicSite } = await import('../../shared/public-pages.js');
 const scenario = new URLSearchParams(location.search).get('api') || 'normal';
 const data = structuredClone(referenceProjects);
 for (const project of data) {
-  if (project.imageUrl) project.imageUrl = project.imageUrl.replace('https://portfolio-nathan-lachery.pages.dev', location.origin);
-  project.screenshots = (project.screenshots || []).map(shot => ({...shot,url:shot.url.replace('https://portfolio-nathan-lachery.pages.dev',location.origin)}));
+  if (project.imageUrl) project.imageUrl = project.imageUrl.replace(publicSite, location.origin);
+  project.screenshots = (project.screenshots || []).map(shot => ({...shot,url:shot.url.replace(publicSite,location.origin)}));
 }
 if (scenario === 'xss') data[0].title = '<img src=x onerror=alert(1)>';
 if (scenario === 'xss') data[0].description = '<img src=x onerror=alert(1)>';

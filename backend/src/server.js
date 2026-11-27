@@ -1,5 +1,6 @@
 import { migrateCv } from "./services/migrate-cv.js";
 import { migrateProjectDetails } from "./services/migrate-project-details.js";
+import { migratePublicDomain } from "./services/migrate-public-domain.js";
 import { migrateProjectCaptures } from "./services/migrate-project-captures.js";
 import { createApp } from "./app.js";
 import { config } from "./config/env.js";
@@ -26,6 +27,7 @@ void connectDatabase(config.mongoUri, async () => {
   await migrateCv();
   await migrateProjectDetails();
   await migrateProjectCaptures();
+  await migratePublicDomain();
 });
 async function shutdown() {
   await new Promise((resolve, reject) =>

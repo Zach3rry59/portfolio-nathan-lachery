@@ -16,6 +16,8 @@ import { referenceProjects } from '../../shared/projects.js';
 import { baseProjects } from '../../shared/projects.js';
 import { migrateProjectDetails } from '../src/services/migrate-project-details.js';
 import { migrateProjectCaptures } from '../src/services/migrate-project-captures.js';
+import { migratePublicDomain } from '../src/services/migrate-public-domain.js';
+import { publicSite } from '../../shared/public-pages.js';
 import { sofipScreenshots } from '../../shared/project-details.js';
 const uri = process.env.MONGODB_TEST_URI;
 test('Real MongoDB: indexes, authentication, CRUD, contact persistence and logout', { skip: !uri }, async t => {
@@ -71,6 +73,19 @@ test('Real MongoDB: indexes, authentication, CRUD, contact persistence and logou
   await Project.updateOne({slug:baseProjects[0].slug},{screenshots:[]});
   await migrateProjectCaptures();
   assert.deepEqual((await Project.findOne({slug:baseProjects[0].slug}).lean()).screenshots,[]);
+  const oldSite = 'https://portfolio-nathan-lachery.pages.dev';
+  const oldCover = oldSite + new URL(sofipScreenshots[0].url).pathname;
+  const gallery = [screenshots[0], {url:oldCover,alt:'Légende modifiée'}];
+  await Project.updateOne({slug:baseProjects[0].slug},{imageUrl:oldCover,screenshots:gallery});
+  await Project.updateOne({slug:baseProjects[1].slug},{demoUrl:oldSite+'/'});
+  await migratePublicDomain();
+  const updated = await Project.findOne({slug:baseProjects[0].slug}).lean();
+  assert.equal(updated.imageUrl,sofipScreenshots[0].url);
+  assert.deepEqual(updated.screenshots,[screenshots[0],{url:sofipScreenshots[0].url,alt:'Légende modifiée'}]);
+  assert.equal((await Project.findOne({slug:baseProjects[1].slug})).demoUrl,publicSite);
+  await Project.updateOne({slug:baseProjects[1].slug},{demoUrl:'https://example.test/demo'});
+  await migratePublicDomain();
+  assert.equal((await Project.findOne({slug:baseProjects[1].slug})).demoUrl,'https://example.test/demo');
   await Project.updateOne({slug:referenceProjects[0].slug}, {title:'Edition admin conservée'});
   await seedProjects(Project,referenceProjects);
   assert.equal(await Project.countDocuments(),2);

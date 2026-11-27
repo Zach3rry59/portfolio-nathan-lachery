@@ -1,4 +1,4 @@
-// Réalisations confirmées par Nathan Lachery. Aucun projet de démonstration.
+import { publicSite } from './public-pages.js';
 import { projectDetails } from './project-details.js';
 export const baseProjects = [{
   _id: '000000000000000000000059',
@@ -21,7 +21,7 @@ export const baseProjects = [{
   description: 'Portfolio interactif présentant deux parcours professionnels, avec interface React, navigation cinématique, API Express, MongoDB, administration des projets, Docker et CI/CD.',
   technologies: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'Docker', 'GitHub Actions'],
   githubUrl: 'https://github.com/Zach3rry59/portfolio-nathan-lachery',
-  demoUrl: 'https://portfolio-nathan-lachery.pages.dev', imageUrl: '',
+  demoUrl: publicSite, imageUrl: '',
   featured: true, order: 1, year: '', context: 'Projet personnel',
   features: [
     { title: 'Expérience', description: 'Deux profils, progression cinématique et réglage des animations.' },

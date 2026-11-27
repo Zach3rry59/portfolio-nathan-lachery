@@ -1,6 +1,31 @@
 import Scene, { Tags, Certificate } from '../components/Scene.jsx';
-export function ProfileScene({ profile, profileKey, onNavigate }) {
-  return <Scene id="profile" title="01 — LE PROFIL" caption={profile.caption} className="profile-section"><div className="profile-intro"><h2 id="profile-title">{profile.title[0]}<br/><span className="muted">{profile.title[1]}</span></h2><div className="intro-columns"><div className="profile-identity"><span className="profile-symbol" aria-hidden="true">{profile.icon}</span><h3>{profile.role}</h3><span className="mono">DOUAI (59) · PERMIS B</span></div><div className="profile-copy"><p>{profile.introduction}</p><p className="objective"><span className="status-dot"/>{profile.objective}</p><a className="text-link" href={`/cv/${profileKey}.pdf`} target="_blank" rel="noopener noreferrer">Consulter le CV {profile.label} ↗</a><a className="text-link profile-contact" href="#contact" onClick={event => { event.preventDefault(); onNavigate("contact"); }}>Me contacter ↗</a></div></div></div></Scene>;
+export function ProfileScene({ profile, profileKey, hasProjects, onNavigate }) {
+  const showProjects = profileKey === 'dev' && hasProjects;
+  const evidenceScene = showProjects ? 'portfolio' : 'experience';
+  const follow = scene => event => {
+    event.preventDefault();
+    onNavigate(scene);
+  };
+  return <Scene id="profile" title="01 — LE PROFIL" caption={profile.caption} className="profile-section">
+    <div className="profile-intro">
+      <h2 id="profile-title">{profile.title[0]}<br/><span className="muted">{profile.title[1]}</span></h2>
+      <div className="intro-columns">
+        <div className="profile-identity">
+          <span className="profile-symbol" aria-hidden="true">{profile.icon}</span>
+          <h3>Nathan Lachery</h3><span className="mono">DOUAI (59) · PERMIS B</span>
+        </div>
+        <div className="profile-copy">
+          <p>{profile.introduction}</p>
+          <p className="objective"><span className="status-dot"/>{profile.objective}</p>
+          <div className="profile-actions">
+            <a className="text-link" href={`/cv/${profileKey}.pdf`} target="_blank" rel="noopener noreferrer">Consulter mon CV (PDF) ↗</a>
+            <a className="text-link" href={`#${evidenceScene}`} onClick={follow(evidenceScene)}>{showProjects ? 'Voir mes projets' : 'Voir mes expériences'} ↗</a>
+            <a className="text-link" href="#contact" onClick={follow('contact')}>Me contacter ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Scene>;
 }
 export function SkillsScene({ profile }) {
   return <Scene id="skills" title="02 — LES COMPÉTENCES" caption="LA TECHNIQUE AU SERVICE DU CONCRET"><div className="skills-block"><div className="subheading"><span className="mono">LES COMPÉTENCES</span><h2 id="skills-title">La technique,<br/><span className="muted">au service du concret.</span></h2><p>{profile.skillsNote}</p><Certificate/></div><div className="skill-groups">{profile.skills.map(group => <div className="skill-group" key={group.label}><h3>{group.label}</h3><Tags items={group.items}/></div>)}</div></div></Scene>;

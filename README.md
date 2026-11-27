@@ -1,10 +1,10 @@
 # Nathan Lachery — Portfolio
 
-**Site public : [portfolio-nathan-lachery.pages.dev](https://portfolio-nathan-lachery.pages.dev)**
+**Site public : [nathan-lachery.pages.dev](https://nathan-lachery.pages.dev)**
 
 CV interactif à deux profils, Développement et Industrie. La molette vers le haut avance, vers le bas recule, dans un viewport fixe. Les boutons, le clavier et la progression offrent d’autres moyens de navigation.
 
-Accès candidature : [Développement](https://portfolio-nathan-lachery.pages.dev/dev) · [Maintenance industrielle](https://portfolio-nathan-lachery.pages.dev/maintenance). Chaque entrée sélectionne le profil correspondant et ouvre sa présentation ; les liens CV et Contact sont directement disponibles. La route Maintenance met en avant la recherche de stage TSMI, sans publier de dates de stage non confirmées.
+Accès candidature : [Développement](https://nathan-lachery.pages.dev/dev) · [Maintenance industrielle](https://nathan-lachery.pages.dev/maintenance). Chaque entrée ouvre le profil métier avec son CV et un lien de contact. Le parcours Dev présente les applications réalisées. Le parcours Maintenance met en avant les interventions en mécanique, en soudure et en maintenance préventive.
 
 ## Stack
 
@@ -29,13 +29,13 @@ pnpm run build
 docker compose up --build -d --wait
 ```
 
-Le build frontend est produit dans `frontend/dist`. Docker Compose lance le backend et une base MongoDB locale isolée, sans publier le port de MongoDB. `pnpm run seed` ajoute les deux projets Dev confirmés (SOFIP et ce portfolio) sans écraser un projet existant.
+Le build frontend est produit dans `frontend/dist`. Docker Compose lance le backend et une base MongoDB locale isolée, sans publier le port de MongoDB. `pnpm run seed` ajoute les deux projets Dev (SOFIP et ce portfolio) sans écraser un projet existant.
 
 ## Administration
 
 La route `/admin` permet de créer, modifier et supprimer des projets `dev` ou `industry`. Configurer `ADMIN_EMAIL` et générer `ADMIN_PASSWORD_HASH` avec `pnpm run admin:password`. Le mot de passe se saisit dans le terminal sans affichage. Les sessions expirent après une heure, restent uniquement en mémoire dans le navigateur et sont révoquées à la déconnexion.
 
-À partir de deux projets, une carte principale forme un carousel infini, navigable par flèches, clavier et glissement. Les projets suivent leur champ `order` ; les parcours professionnels conservent toujours une chronologie décroissante identique dans les deux profils. Un profil sans projet n’affiche ni scène ni lien Portfolio. Le bouton FX respecte la préférence système puis conserve le choix manuel. Les données de secours ne contiennent aucun projet Industrie inventé.
+À partir de deux projets, une carte principale forme un carousel infini, navigable par flèches, clavier et glissement. Les projets suivent leur champ `order` ; les parcours professionnels conservent toujours une chronologie décroissante identique dans les deux profils. Un profil sans projet n’affiche ni scène ni lien Portfolio. Le bouton FX respecte la préférence système puis conserve le choix manuel.
 
 ## Documentation
 
@@ -52,6 +52,6 @@ Les fiches projet détaillent les réalisations et proposent une galerie. Les qu
 
 L’admin gère également les expériences, formations, compétences et messages Contact. Les migrations préservent les éditions existantes ; les suppressions ne sont pas réintroduites au redémarrage. Les notifications email restent désactivées : la consultation se fait dans l’admin.
 
-Cloudflare Pages publie le frontend et Render le backend Docker après la CI GitHub Actions. Le build génère des entrées HTML pour `/dev` et `/maintenance`, leurs métadonnées, canonical, Open Graph, `robots.txt` et `sitemap.xml`. Le domaine public existant est conservé afin de maintenir les liens déjà diffusés.
+Cloudflare Pages publie le frontend et Render le backend Docker après la CI GitHub Actions. Le build génère des entrées HTML pour `/dev` et `/maintenance`, leurs métadonnées, canonical, Open Graph, `robots.txt` et `sitemap.xml`.
 
 Le certificat [EF SET](https://cert.efset.org/ZL3F62) et le profil [LinkedIn](https://www.linkedin.com/in/nathan-lachery/) sont accessibles via leurs liens publics respectifs.

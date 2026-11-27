@@ -1,4 +1,3 @@
-// Contenu professionnel confirmé ; secours public et migration initiale uniquement.
 export const referenceCv = {
   "experiences": [
     {

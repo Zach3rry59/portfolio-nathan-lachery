@@ -13,7 +13,7 @@ export default function ProjectEditor({ project, onSave, onCancel, pending, erro
     const props = { id: `project-${key}`, value: value[key], maxLength: max, required: ['title','slug','shortDescription'].includes(key), onChange: e => set(key,e.target.value), 'aria-invalid': Boolean(fields[key]), 'aria-describedby': fields[key] ? `error-${key}` : undefined };
     return <label htmlFor={props.id}>{label}{multiline ? <textarea {...props} rows={key === 'description' ? 5 : 3}/> : <input {...props}/>}<span className="field-error" id={`error-${key}`}>{fields[key]}</span></label>;
   }
-  return <section className="admin-panel"><h2>{project ? 'Modifier le projet' : 'Nouveau projet'}</h2><p>Publier uniquement des réalisations réelles et confirmées.</p>
+  return <section className="admin-panel"><h2>{project ? 'Modifier le projet' : 'Nouveau projet'}</h2>
     <form onSubmit={submit}><fieldset disabled={pending}>
       <div className="admin-grid">{input('title','Titre',160)}{input('slug','Identifiant URL (slug)',180)}
         <label>Catégorie<select value={value.category} onChange={e => set('category',e.target.value)}><option value="dev">Développement</option><option value="industry">Industrie</option></select></label>
