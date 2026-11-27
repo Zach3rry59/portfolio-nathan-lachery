@@ -17,6 +17,22 @@ const cvLinks = {
   '/maintenance': '<a href="/cv/industrie.pdf">CV Maintenance (PDF)</a>',
 };
 
+const portfolioPreviews = {
+  '/dev': { file: 'developpement.jpg', alt: 'Ordinateur portable affichant du code' },
+  '/maintenance': { file: 'maintenance.jpg', alt: 'Moteur électrique et roulement sur un établi' },
+};
+
+function previewTags(path) {
+  const preview = portfolioPreviews[path];
+  if (!preview) return '<meta name="twitter:card" content="summary">';
+  const imageUrl = `${publicSite}/apercus/${preview.file}`;
+  return `<meta property="og:image" content="${imageUrl}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="${escape(preview.alt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${imageUrl}">`;
+}
+
 function summary(path, page) {
   const cv = cvLinks[path] || Object.values(cvLinks).join(' · ');
   return `<main class="public-summary">
@@ -44,7 +60,7 @@ export async function generatePublicPages(output = dist) {
     const head = `<link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${escape(page.title)}"><meta property="og:description" content="${escape(page.description)}">
-<meta property="og:url" content="${url}"><meta name="twitter:card" content="summary">
+<meta property="og:url" content="${url}">${previewTags(path)}
 <script type="application/ld+json">${JSON.stringify(person)}</script>`;
     const filename = path === '/' ? 'index.html' : path.slice(1) + '.html';
     await writeFile(new URL(filename, output), renderPage(template, page, head, summary(path, page)));

@@ -24,6 +24,13 @@ test('Public routes contain a readable profile and crawlable links before JavaSc
     assert.ok(html.includes('<h1>' + page.title + '</h1>'));
     assert.ok(html.includes('<p>' + page.description + '</p>'));
     assert.ok(html.includes('rel="canonical" href="https://nathan-lachery.pages.dev' + path + '"'));
+    if (path === '/dev' || path === '/maintenance') {
+      const fileName = path === '/dev' ? 'developpement.jpg' : 'maintenance.jpg';
+      const image = 'https://nathan-lachery.pages.dev/apercus/' + fileName;
+      assert.ok(html.includes(`<meta property="og:image" content="${image}">`));
+      const bytes = await readFile(new URL('../public/apercus/' + fileName, import.meta.url));
+      assert.equal(bytes.readUInt16BE(0), 0xffd8);
+    }
     for (const href of ['/dev', '/maintenance']) assert.ok(html.includes('href="' + href + '"'));
     assert.doesNotMatch(html, /noindex|<div id="root"><noscript>/);
     const person = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
