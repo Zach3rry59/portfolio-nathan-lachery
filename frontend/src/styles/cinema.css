@@ -83,6 +83,13 @@ body.cinematic { height: 100dvh; overflow: hidden; }
   .scene-layer .contact-content { padding-top: 24px; }
   .scene-layer .contact-content h2 { font-size: 80px; }
 }
+@media (max-height: 650px) {
+  .scene-layer .hero { height: auto; min-height: 100%; }
+  .scene-layer .hero-content { padding-top: 100px; }
+  .scene-layer .hero-heading { padding-block: 18px; }
+  .scene-layer .hero h1 { font-size: clamp(70px, 16vh, 94px); }
+  .scene-layer .hero-subtitle { margin-top: 6px; }
+}
 @media (max-width: 800px) {
   .scene-layer .section > .container { width: calc(100% - 48px); }
   .scene-layer .hero-content { padding-top: 115px; }
