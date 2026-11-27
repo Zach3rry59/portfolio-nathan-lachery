@@ -6,12 +6,9 @@ body.cinematic { height: 100dvh; overflow: hidden; }
 .scene-layer .section { padding: 116px 0 28px; min-height: 100%; display: flex; align-items: center; }
 .scene-layer .section > .container { width: min(1160px, calc(100% - 112px)); }
 .scene-layer .section-label { padding-bottom: 18px; }
-.scene-layer .profile-intro { padding-top: 32px; }
-.scene-layer .intro-columns { margin-top: 34px; gap: 70px; }
+
 .scene-layer .section h2 { font-size: clamp(32px, 4vw, 58px); }
-.scene-layer .profile-copy { font-size: 14px; }
-.scene-layer .profile-symbol { margin-bottom: 10px; }
-.scene-layer .profile-identity h3 { font-size: 23px; }
+
 .scene-layer .skills-block { margin-top: 32px; }
 .scene-layer .subheading h2 { font-size: 32px; }
 .scene-layer .journey { margin-top: 30px; gap: 65px; }
@@ -28,10 +25,10 @@ body.cinematic { height: 100dvh; overflow: hidden; }
 .scene-layer .hero-content { padding-top: 125px; }
 .scene-layer .hero-heading { padding-top: 35px; padding-bottom: 30px; }
 .scene-layer .hero h1 { font-size: clamp(90px, min(11.7vw, 16vh), 172px); }
-.scene-layer .hero-prelude { margin-bottom: 18px; }
+
 .scene-layer .hero-baseline { margin: 22px 0 15px; }
 .scene-layer .profile-choice { padding: 20px; }
-.scene-layer .choice-top { margin-bottom: 20px; }
+
 .scene-layer .portfolio-heading { margin: 24px 0; }
 .scene-layer .portfolio-heading h2 { font-size: 36px; }
 .scene-layer .project-art { min-height: 350px; padding: 20px; }
@@ -75,9 +72,9 @@ body.cinematic { height: 100dvh; overflow: hidden; }
   .scene-layer .hero-heading { padding-top: 24px; padding-bottom: 20px; }
   .scene-layer .hero h1 { font-size: min(11.7vw, 16vh); }
   .scene-layer .hero-subtitle { font-size: 14px; line-height: 1.6; margin-top: 5px; }
-  .scene-layer .hero-caption p { font-size: 14px; }
+
   .scene-layer .hero-baseline { margin-top: 18px; }
-  .scene-layer .choice-top { margin-bottom: 13px; }
+
   .scene-layer .profile-choice { padding: 16px 20px; }
   .scene-layer .portfolio-heading { margin-block: 16px; }
   .scene-layer .portfolio-heading h2 { font-size: 29px; }
@@ -90,7 +87,7 @@ body.cinematic { height: 100dvh; overflow: hidden; }
   .scene-layer .section > .container { width: calc(100% - 48px); }
   .scene-layer .hero-content { padding-top: 115px; }
   .scene-layer .hero h1 { font-size: 115px; }
-  .scene-layer .intro-columns { gap: 30px; }
+
   .scene-layer .journey { gap: 30px; }
   .wheel-help { display: none; }
   .timeline-controls > button:last-child { margin-right: 0; }
@@ -105,12 +102,7 @@ body.cinematic { height: 100dvh; overflow: hidden; }
   .scene-layer .section > .container { width: calc(100% - 40px); }
   .scene-layer .section h2 { font-size: 30px; }
   .scene-layer .section-label { padding-bottom: 15px; font-size: 8px; }
-  .scene-layer .profile-intro { padding-top: 22px; }
-  .scene-layer .intro-columns { margin-top: 24px; gap: 24px; }
-  .scene-layer .profile-copy { font-size: 13px; line-height: 1.7; }
-  .scene-layer .profile-identity h3 { font-size: 20px; margin-bottom: 10px; }
-  .scene-layer .profile-symbol { font-size: 23px; margin-bottom: 7px; }
-  .scene-layer .objective { margin-top: 15px; font-size: 12px; }
+
   .scene-layer .text-link { margin-top: 18px; }
   .scene-layer .hero { min-height: 100%; height: auto; }
   .scene-layer .hero-content { padding-top: 108px; }
@@ -118,10 +110,9 @@ body.cinematic { height: 100dvh; overflow: hidden; }
   .scene-layer .hero h1 { font-size: clamp(76px, 21vw, 120px); }
   .scene-layer .hero-subtitle { font-size: 12px; }
   .scene-layer .profile-choice { padding: 16px 12px; }
-  .scene-layer .choice-top { margin-bottom: 18px; }
-  .scene-layer .choice-title { font-size: 12px; }
+
   .scene-layer .hero-baseline { margin-top: 20px; }
-  .scene-layer .hero-baseline .mono { display: none; }
+
   .scene-layer .skills-block { margin-top: 24px; gap: 25px; }
   .scene-layer .subheading h2 { font-size: 27px; margin-top: 12px; }
   .scene-layer .subheading > .mono { display: none; }

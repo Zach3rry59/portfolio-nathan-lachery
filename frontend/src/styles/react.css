@@ -13,7 +13,7 @@
 [data-fx='full'] .nebula { animation: nebula-drift 16s ease-in-out infinite alternate; }
 [data-fx='full'] .orbital { animation: orbital-drift 18s ease-in-out infinite alternate; }
 [data-fx='full'] .system-orbit--two { animation: orbit-turn 70s linear infinite; }
-[data-fx='reduced'] *, [data-fx='reduced'] *::before, [data-fx='reduced'] *::after { animation: none !important; transition-duration: .05s !important; }
+[data-fx='reduced'] *, [data-fx='reduced'] *::before, [data-fx='reduced'] *::after { animation: none !important; transition-duration: 0s !important; }
 [data-fx='reduced'] .cursor-light { display: none; }
 @keyframes gradient-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @keyframes star-drift { from { transform: translate3d(-16px, 18px, 0); } to { transform: translate3d(35px, -34px, 0); } }
