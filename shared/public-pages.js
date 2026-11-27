@@ -1,7 +1,7 @@
 export const publicSite = 'https://nathan-lachery.pages.dev';
 export const publicPages = {
-  '/': { title: 'Nathan Lachery — Développement × Maintenance', description: 'Nathan Lachery, à Douai. Découvrez mes candidatures en développement web junior et en maintenance industrielle, mes réalisations et le CV de chaque métier.' },
-  '/dev': { title: 'Nathan Lachery — Développeur d’applications junior', description: 'Développeur d’applications junior à Douai, diplômé CDA. Projets React et Node.js, expériences, compétences et CV.' },
+  '/': { title: 'Nathan Lachery — Développement web et maintenance industrielle', description: 'Nathan Lachery, à Douai. Découvrez mes candidatures en développement web junior et en maintenance industrielle, mes réalisations et le CV de chaque métier.' },
+  '/dev': { title: 'Nathan Lachery — Développeur d’applications junior', description: 'Diplômé du titre de concepteur développeur d’applications à Douai, je recherche un poste junior en React et Node.js. Chez SOFIP, j’ai réalisé une application de gestion de clés.' },
   '/maintenance': { title: 'Nathan Lachery — Maintenance industrielle à Douai', description: 'Je recherche un poste en maintenance industrielle. Bac pro MEI, formation TSMI en cours, pratique mécanique chez COMOTEQ et maintenance préventive chez SEVEL NORD.' },
 };
 export function profileFromPath(path) { return path.replace(/\/$/, '') === '/maintenance' ? 'industrie' : 'dev'; }

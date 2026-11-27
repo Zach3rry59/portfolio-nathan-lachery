@@ -68,3 +68,7 @@ button, summary { touch-action: manipulation; }
   .profile-toggle { min-width: 118px; padding: 10px; }
   .mono, .eyebrow, .section-label { font-size: 9px; }
 }
+.public-summary { max-width: 48rem; margin: 10vh auto; padding: 24px; line-height: 1.65; }
+.public-summary h1 { line-height: 1.15; }
+.public-summary p, .public-summary nav, .public-summary footer { margin-top: 16px; }
+.public-summary a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }

@@ -13,7 +13,8 @@ import TimelineControls from './components/TimelineControls.jsx';
 import { useProjects } from './hooks/useProjects.js';
 import { profileFromPath, profilePath, publicPages, publicSite } from '../../shared/public-pages.js';
 export default function App() {
-  const [profileKey, setProfileKey] = useState(() => profileFromPath(location.pathname));
+  const [path, setPath] = useState(() => location.pathname.replace(/\/$/, '') || '/');
+  const profileKey = profileFromPath(path);
   const stageRef = useRef(null);
   const effects = useEffects();
   const category = profileKey === 'dev' ? 'dev' : 'industry';
@@ -24,16 +25,17 @@ export default function App() {
   const ids = ['home', 'profile', 'skills', 'experience', 'training', ...(hasProjects ? ['portfolio'] : []), 'contact'];
   const cinema = useCinema(ids, effects.mode === 'full', stageRef);
   useEffect(() => { document.body.dataset.profile = profileKey; }, [profileKey]);
-  useEffect(() => { const back = () => setProfileKey(profileFromPath(location.pathname)); addEventListener('popstate', back); return () => removeEventListener('popstate', back); }, []);
+  useEffect(() => { const back = () => setPath(location.pathname.replace(/\/$/, '') || '/'); addEventListener('popstate', back); return () => removeEventListener('popstate', back); }, []);
   useEffect(() => {
-    const path = location.pathname === '/' ? '/' : profilePath(profileKey);
-    const page = publicPages[path]; document.title = page.title;
+    const page = publicPages[path];
+    if (!page) return;
+    document.title = page.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', publicSite + path);
     for (const [key,value] of Object.entries({title:page.title,description:page.description,url:publicSite+path})) document.querySelector(`meta[property="og:${key}"]`)?.setAttribute('content',value);
-  }, [profileKey]);
+  }, [path]);
   function changeProfile(key, scene = cinema.active) {
-    setProfileKey(key);
+    setPath(profilePath(key));
     if (!location.pathname.startsWith('/test/')) history.pushState(null, '', `${profilePath(key)}#${scene}`);
   }
   function select(key) { changeProfile(key, 'profile'); cinema.navigate('profile', false); }

@@ -1,15 +1,59 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { publicPages, publicSite } from '../shared/public-pages.js';
+
 const dist = new URL('../frontend/dist/', import.meta.url);
-const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
-export async function generatePublicPages() {
-  const template = await readFile(new URL('index.html', dist), 'utf8');
+const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': publicSite + '/#nathan-lachery',
+  name: 'Nathan Lachery',
+  url: publicSite + '/',
+  sameAs: ['https://github.com/Zach3rry59', 'https://www.linkedin.com/in/nathan-lachery/'],
+};
+
+const cvLinks = {
+  '/dev': '<a href="/cv/dev.pdf">CV Développement (PDF)</a>',
+  '/maintenance': '<a href="/cv/industrie.pdf">CV Maintenance (PDF)</a>',
+};
+
+function summary(path, page) {
+  const cv = cvLinks[path] || Object.values(cvLinks).join(' · ');
+  return `<main class="public-summary">
+    <h1>${escape(page.title)}</h1>
+    <p>${escape(page.description)}</p>
+    <nav aria-label="Parcours professionnels"><a href="/">Accueil</a> · <a href="/dev">Développement web</a> · <a href="/maintenance">Maintenance industrielle</a></nav>
+    <p>${cv}</p>
+    <p><a href="mailto:lachery.nathan59@gmail.com">Contacter Nathan Lachery</a></p>
+    <footer><a href="${person.sameAs[0]}">GitHub</a> · <a href="${person.sameAs[1]}">LinkedIn</a></footer>
+  </main>`;
+}
+
+function renderPage(template, { title, description }, head, body) {
+  return template
+    .replace(/<title>.*?<\/title>/, () => `<title>${escape(title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${escape(description)}">`)
+    .replace('</head>', () => head + '</head>')
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+}
+
+export async function generatePublicPages(output = dist) {
+  const template = await readFile(new URL('index.html', output), 'utf8');
   for (const [path, page] of Object.entries(publicPages)) {
-    const url=publicSite+path;
-    const head=`<link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="${escape(page.title)}"><meta property="og:description" content="${escape(page.description)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary">`;
-    const html=template.replace(/<title>.*?<\/title>/,`<title>${page.title}</title>`).replace(/(<meta name="description" content=")[^"]*/,`$1${escape(page.description)}`).replace('</head>',head+'</head>');
-    await writeFile(new URL(path==='/'?'index.html':`${path.slice(1)}.html`,dist),html);
+    const url = publicSite + path;
+    const head = `<link rel="canonical" href="${url}">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="${escape(page.title)}"><meta property="og:description" content="${escape(page.description)}">
+<meta property="og:url" content="${url}"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">${JSON.stringify(person)}</script>`;
+    const filename = path === '/' ? 'index.html' : path.slice(1) + '.html';
+    await writeFile(new URL(filename, output), renderPage(template, page, head, summary(path, page)));
   }
-  await writeFile(new URL('sitemap.xml',dist),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(publicPages).map(path=>`<url><loc>${publicSite}${path}</loc></url>`).join('')}</urlset>`);
-  await writeFile(new URL('robots.txt',dist),`User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${publicSite}/sitemap.xml\n`);
+  for (const [path, title] of [['admin', 'Administration'], ['privacy', 'Confidentialité']]) {
+    const page = { title: title + ' — Nathan Lachery', description: title + ' du portfolio de Nathan Lachery.' };
+    const body = '<noscript>Activez JavaScript pour ouvrir cette page. <a href="/">Retour au portfolio</a></noscript>';
+    await writeFile(new URL(path + '.html', output), renderPage(template, page, '<meta name="robots" content="noindex">', body));
+  }
+  const entries = Object.keys(publicPages).map(path => `<url><loc>${publicSite}${path}</loc></url>`).join('');
+  await writeFile(new URL('sitemap.xml', output), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</urlset>`);
 }
