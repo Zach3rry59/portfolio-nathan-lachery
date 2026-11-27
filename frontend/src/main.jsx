@@ -7,6 +7,7 @@ import './styles/sections.css';
 import './styles/react.css';
 import './styles/cinema.css';
 import './styles/forms.css';
+import './styles/career.css';
 const Admin = lazy(() => import('./admin/Admin.jsx'));
 const Privacy = lazy(() => import('./components/Privacy.jsx'));
 const page = location.pathname.replace(/\/$/, '');

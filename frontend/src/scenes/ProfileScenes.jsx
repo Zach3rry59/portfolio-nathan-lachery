@@ -1,7 +1,5 @@
-import Scene, { Tags, Certificate } from '../components/Scene.jsx';
-function relevantToProfile(title, maintenance) {
-  return maintenance ? /maintenance|mécanicien/i.test(title) : /développeur|développement/i.test(title);
-}
+import Scene, { Certificate } from '../components/Scene.jsx';
+import { relevantToProfile } from '../data/cv-focus.js';
 
 function ExperiencePreview({ entries }) {
   return <>
@@ -24,8 +22,7 @@ function ProjectPreview({ project }) {
 }
 
 export function ProfileScene({ profile, profileKey, project, onNavigate }) {
-  const maintenance = profileKey === 'industrie';
-  const entries = profile.experiences.filter(entry => relevantToProfile(entry.title, maintenance)).slice(0, 2);
+  const entries = profile.experiences.filter(entry => relevantToProfile(entry, profileKey)).slice(0, 2);
   const hasEvidence = Boolean(project) || entries.length > 0;
   const target = project ? 'portfolio' : 'experience';
   const follow = scene => event => {
@@ -52,21 +49,48 @@ export function ProfileScene({ profile, profileKey, project, onNavigate }) {
   </Scene>;
 }
 export function SkillsScene({ profile }) {
-  return <Scene id="skills" title="02 — LES COMPÉTENCES" caption={profile.caption}><div className="skills-block"><div className="subheading"><h2 id="skills-title">{profile.label === 'Dev' ? 'Développement web' : 'Maintenance industrielle'}</h2><p>{profile.skillsNote}</p><Certificate/></div><div className="skill-groups">{profile.skills.map(group => <div className="skill-group" key={group.label}><h3>{group.label}</h3><Tags items={group.items}/></div>)}</div></div></Scene>;
-}
-function Timeline({ entries, training, maintenance }) { return entries.map(entry => <article className="timeline-entry" data-relevant={relevantToProfile(entry.title, maintenance)} key={`${entry.date}-${entry.title}`}><div className="entry-date">{entry.date}</div><div><h3>{entry.title}</h3><p className="entry-organization">{entry.organization}</p><p className="entry-description">{training ? entry.detail : entry.description}</p></div></article>); }
-export function JourneyScene({ profile, training = false, onNavigate }) {
-  const id = training ? 'training' : 'experience';
-  const otherScene = training ? 'experience' : 'training';
-  return <Scene id={id} title={training ? '04 — LES FORMATIONS' : '03 — LES EXPÉRIENCES'} caption={profile.caption}>
-    <div className="journey">
-      <div className="journey-label">
-        <h2 id={`${id}-title`}>{training ? 'Mes formations' : 'Mes expériences'}</h2>
-        <a className="evidence-link" href={`#${otherScene}`} onClick={event => { event.preventDefault(); onNavigate(otherScene); }}>
-          {training ? 'Voir mes expériences' : 'Voir mes formations'} <span aria-hidden="true">→</span>
-        </a>
+  return <Scene id="skills" title="COMPÉTENCES" caption={profile.caption}>
+    <div className="career-spread">
+      <div className="career-intro">
+        <h2 id="skills-title"><span>Mes</span> compétences</h2>
+        <p>{profile.skillsNote}</p>
+        <Certificate/>
       </div>
-      <div className="journey-content"><div className="timeline-group"><Timeline entries={training ? profile.training : profile.experiences} training={training} maintenance={profile.label === "Industrie"}/></div></div>
+      <div className="skill-catalog">{profile.skills.map(group => <section key={group._id || group.label}>
+        <h3>{group.label.replace(/^\d+\s*\/\s*/, '')}</h3>
+        <ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
+      </section>)}</div>
+    </div>
+  </Scene>;
+}
+
+const journeyTabs = [['experience', 'Expériences'], ['training', 'Formations']];
+
+export function JourneyScene({ profile, profileKey, training = false, onNavigate }) {
+  const id = training ? 'training' : 'experience';
+  const entries = training ? profile.training : profile.experiences;
+  return <Scene id={id} title="PARCOURS PROFESSIONNEL" caption={profile.caption}>
+    <div className="career-spread">
+      <div className="career-intro">
+        <h2 id={id + '-title'}><span>Mes</span> {training ? 'formations' : 'expériences'}</h2>
+        <nav className="career-switch" aria-label="Rubriques du parcours">
+          {journeyTabs.map(([scene, label]) => <a key={scene} href={'#' + scene} aria-current={scene === id ? 'location' : undefined}
+            onClick={event => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              onNavigate(scene);
+            }}>{label}</a>)}
+        </nav>
+        <a className="career-cv" href={'/cv/' + profileKey + '.pdf'} target="_blank" rel="noopener noreferrer">Consulter mon CV <span>PDF ↗</span></a>
+      </div>
+      <ol className="career-records">{entries.map(entry => <li className="career-record" key={entry._id} data-relevant={relevantToProfile(entry, profileKey)}>
+        <div className="record-date">{entry.date}</div>
+        <div className="record-copy">
+          <h3>{entry.title}</h3>
+          <p className="record-place">{entry.organization}</p>
+          <p className="record-detail">{training ? entry.detail : entry.description}</p>
+        </div>
+      </li>)}</ol>
     </div>
   </Scene>;
 }

@@ -43,8 +43,8 @@ export default function App() {
     home: <HeroScene onSelect={select} onNavigate={cinema.navigate}/>,
     profile: <ProfileScene project={category === 'dev' ? projects[0] : undefined} profile={profile} profileKey={profileKey} onNavigate={cinema.navigate}/>,
     skills: <SkillsScene profile={profile}/>,
-    experience: <JourneyScene profile={profile} onNavigate={cinema.navigate}/>,
-    training: <JourneyScene profile={profile} onNavigate={cinema.navigate} training/>,
+    experience: <JourneyScene profileKey={profileKey} profile={profile} onNavigate={cinema.navigate}/>,
+    training: <JourneyScene profileKey={profileKey} profile={profile} onNavigate={cinema.navigate} training/>,
     portfolio: <PortfolioScene key={category} {...projectState} projects={projects} category={category}/>,
     contact: <ContactScene profileKey={profileKey} hasProjects={hasProjects} onNavigate={cinema.navigate}/>,
   };

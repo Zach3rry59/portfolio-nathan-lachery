@@ -83,9 +83,9 @@ export function useCinema(ids, full, stageRef) {
     const editable = target => target.closest('input, textarea, select, [contenteditable="true"], dialog');
     function wheel(event) {
       if (event.ctrlKey || editable(event.target)) return;
-      // Only an explicitly scrollable reading area can consume native scrolling on short screens.
+      // Let the reader reveal clipped content before handing the wheel back to the timeline.
       const reader = event.target.closest('.scene-reader');
-      if (reader && reader.scrollHeight > reader.clientHeight + 2 && (innerWidth <= 800 || innerHeight < 650 || reader.querySelector('details[open]'))) {
+      if (reader && reader.scrollHeight > reader.clientHeight + 2) {
         const canRead = event.deltaY > 0 ? reader.scrollTop + reader.clientHeight < reader.scrollHeight - 2 : reader.scrollTop > 2;
         if (canRead) return;
       }

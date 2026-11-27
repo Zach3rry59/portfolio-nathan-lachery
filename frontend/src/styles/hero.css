@@ -10,21 +10,22 @@
 .hero-subtitle { margin-top: 14px; margin-left: 3px; font-size: 16px; line-height: 1.8; letter-spacing: -.01em; color: #bfc4d2; }
 .hero-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .orbital { position: absolute; width: 650px; height: 650px; right: -10px; top: 100px; transform: translate3d(0,0,0); }
-.planet { position: absolute; inset: 124px; border-radius: 50%; overflow: hidden; border: 1px solid rgba(var(--glow), .25); background: radial-gradient(circle at 23% 18%, rgba(var(--glow), .26), #111626 32%, #080b12 68%); box-shadow: -12px -8px 36px -20px var(--accent), inset 12px 9px 24px -18px var(--accent), 0 0 90px rgba(var(--glow), .08); transform: rotate(-26deg); }
-.planet::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 70%, #080a10 18%, transparent 76%); }
-.planet-grid { width: 200%; height: 200%; position: absolute; inset: -50%; border-radius: 50%; background: repeating-linear-gradient(0deg, transparent 0 29px, rgba(var(--glow), .12) 30px 31px), repeating-linear-gradient(90deg, transparent 0 29px, rgba(var(--glow), .12) 30px 31px); transform: perspective(450px) rotateY(-35deg); }
+.planet { position: absolute; inset: 124px; border-radius: 50%; background: #0e1a21 url('/earth-night.jpg') center / 177% auto no-repeat; box-shadow: -4px -3px 14px -7px var(--accent), 0 0 68px rgba(var(--glow), .14); }
+.planet::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(125deg, transparent 44%, #060911aa); box-shadow: inset 1px 1px 4px rgba(var(--glow), .45); }
 .orbit { position: absolute; inset: 26px; border: 1px solid rgba(var(--glow), .24); border-radius: 50%; transform: rotate(-32deg) scaleY(.51); box-shadow: 0 -1px 3px rgba(var(--glow), .18); }
 .orbit--one { border-top-color: var(--accent); z-index: 2; }
 .orbit--two { inset: -38px; transform: rotate(-32deg) scaleY(.51); opacity: .4; }
 .orbit--three { inset: 63px; transform: rotate(58deg) scaleY(.77); border-style: dashed; opacity: .3; }
 .satellite { position: absolute; top: 189px; right: 73px; width: 9px; height: 9px; border-radius: 50%; background: #e7faff; box-shadow: 0 0 15px var(--accent), 0 0 40px var(--accent); }
 .orbital-cross { position: absolute; top: 78px; left: 200px; color: #8195b5; font: 16px Consolas, monospace; }
-.hero-bottom { display: grid; grid-template-columns: .85fr 2.25fr; align-items: end; gap: 36px; }
-.hero-choice-prompt { color: #c0c9d7; font-size: 15px; line-height: 1.55; padding: 0 0 10px 14px; border-left: 2px solid var(--accent); }
+.hero-bottom { display: grid; grid-template-columns: .85fr 2.25fr; align-items: center; gap: 36px; border-top: 1px solid var(--line); padding-block: 18px; }
+.hero-contact { display: inline-flex; justify-self: start; min-height: 44px; align-items: center; gap: 18px; font-size: 15px; color: #e3e8f2; border-bottom: 1px solid var(--accent); }
+.hero-contact span { color: var(--accent); }
+.hero-contact:hover { color: var(--accent); }
 .profile-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .profile-choice {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
-  padding: 21px; border: 1px solid var(--choice-border); border-radius: 12px;
+  padding: 21px; border: 1px solid var(--choice-border); border-left: 3px solid var(--choice-color); border-radius: 4px 12px 12px 4px;
   background: linear-gradient(118deg, var(--choice-bg), #0e121bf2); text-align: left;
   transition: border-color .2s, background-color .2s;
 }
@@ -35,14 +36,10 @@
 .choice-copy strong { display: block; font-size: clamp(15px, 1.45vw, 20px); font-weight: 600; line-height: 1.2; letter-spacing: -.03em; }
 .choice-copy > span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.45; color: #b2bece; }
 .choice-arrow { color: var(--choice-color); font-size: 19px; }
-.hero-baseline { margin: 22px 0; }
-.hero-baseline a { display: inline-flex; align-items: center; gap: 12px; min-height: 40px; color: #c5d2df; border-bottom: 1px solid #50616d; font-size: 14px; }
-.hero-baseline a:hover { color: var(--accent); }
 @media (min-width: 1500px) { .orbital { right: 8%; top: 15%; width: 740px; height: 740px; } .hero-content { padding-top: 160px; } .hero-heading { padding-top: 65px; padding-bottom: 55px; } }
 @media (max-width: 1000px) {
   .hero-bottom { grid-template-columns: 1fr; gap: 13px; }
-  .hero-choice-prompt { padding: 0; border: 0; }
-  .hero-choice-prompt br { display: none; }
+  .hero-contact { order: 1; }
   .hero h1 { font-size: 126px; }
   .orbital { right: -190px; opacity: .75; }
 }
@@ -56,7 +53,6 @@
   .hero-subtitle { margin-top: 16px; }
   .orbital { width: 500px; height: 500px; top: 115px; right: -280px; opacity: .65; }
   .planet { inset: 95px; }
-  .hero-choice-prompt { font-size: 13px; }
   .profile-choices { grid-template-columns: 1fr; gap: 8px; }
   .profile-choice { gap: 12px; grid-template-columns: 26px 1fr auto; }
   .choice-copy strong { font-size: 16px; }

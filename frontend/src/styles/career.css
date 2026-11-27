@@ -1,0 +1,93 @@
+.career-spread {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(30px, 5.6vw, 84px);
+  padding-block: clamp(24px, 4.2vh, 54px) 8px;
+}
+.scene-layer .career-intro h2, .scene-layer .collection-heading h2 {
+  font-size: clamp(40px, 4.6vw, 68px);
+  line-height: 1.02;
+  font-weight: 550;
+  letter-spacing: -.055em;
+}
+.career-intro h2 span, .collection-heading h2 span {
+  color: #c4ccda;
+  font: italic .76em/1.05 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.career-intro h2 span { display: block; margin-bottom: 3px; }
+.career-intro > p { max-width: 36ch; margin-top: 20px; color: #c2cada; font-size: 16px; line-height: 1.6; }
+.career-switch {
+  display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; margin-top: 23px;
+  border: 1px solid var(--line); border-radius: 7px; background: #0c1019;
+}
+.career-switch a { display: inline-flex; align-items: center; padding-inline: 13px; min-height: 42px; border-radius: 4px; color: #c6cfde; font-size: 14px; }
+.career-switch a[aria-current] { background: var(--accent); color: #10151a; font-weight: 650; }
+.career-switch a:hover, .career-cv:hover, .language-certificate:hover small { text-decoration: underline; text-underline-offset: 4px; }
+.career-cv { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; font-size: 14px; color: #dce3f0; }
+.career-intro > .career-cv { margin-top: 8px; }
+.career-cv span { color: var(--accent); font: 12px Consolas, monospace; }
+.career-records { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.career-record {
+  display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 18px; align-items: baseline;
+  padding: 13px 14px; border-bottom: 1px solid var(--line); border-inline-start: 3px solid transparent;
+}
+.career-record[data-relevant='true'] {
+  border-inline-start-color: var(--accent);
+  background: linear-gradient(98deg, rgba(var(--glow), .13), rgba(var(--glow), .025) 75%, transparent);
+}
+.record-date { color: #b4becf; font: 13px/1.5 Consolas, monospace; }
+.record-copy h3 { margin: 0; color: #e2e6ef; font-size: clamp(16px, 1.38vw, 21px); font-weight: 510; line-height: 1.25; letter-spacing: -.025em; }
+.career-record[data-relevant='true'] h3 { color: var(--accent); font-weight: 640; }
+.career-record[data-relevant='true'] .record-date { color: var(--accent); }
+.record-place, .record-detail { font-size: 14px; line-height: 1.45; overflow-wrap: break-word; }
+.record-place { margin: 5px 0 0; color: #dae0ec; }
+.record-detail { margin: 2px 0 0; color: #aeb9cb; }
+.language-certificate { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; }
+.language-certificate strong { display: grid; place-items: center; width: 52px; height: 52px; color: var(--accent); border: 1px solid rgba(var(--glow), .46); border-radius: 50%; background: rgba(var(--glow), .06); font-size: 19px; }
+.language-certificate span { color: #e0e5ee; font-size: 15px; }
+.language-certificate small { display: block; margin-top: 4px; color: var(--accent); font-size: 12px; }
+.skill-catalog { border-block-start: 2px solid var(--accent); }
+.skill-catalog section { padding-block: 18px; border-block-end: 1px solid var(--line); }
+.skill-catalog h3 { color: var(--accent); font-size: clamp(18px, 1.65vw, 25px); line-height: 1.25; letter-spacing: -.026em; font-weight: 580; }
+.skill-catalog ul { display: flex; flex-wrap: wrap; gap: 5px 18px; padding: 0; margin: 10px 0 0; list-style: none; }
+.skill-catalog li { display: flex; gap: 7px; align-items: baseline; color: #d5ddea; font-size: 15px; line-height: 1.55; }
+.skill-catalog li::before { content: ''; width: 4px; height: 4px; background: var(--accent); opacity: .7; transform: translateY(-.18em); }
+.collection-heading { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-block: 21px; }
+@media (max-width: 800px) {
+  .career-spread { grid-template-columns: 1fr; gap: 20px; padding-top: 22px; }
+  .career-intro h2 span { display: inline; }
+  .career-switch { margin-top: 13px; }
+  .career-intro > .career-cv { display: inline-flex; margin: 0 0 0 14px; }
+  .career-intro > p { max-width: 55ch; margin-top: 12px; }
+  .language-certificate { margin-top: 15px; }
+}
+@media (max-width: 600px) {
+  .scene-layer .career-intro h2, .scene-layer .collection-heading h2 { font-size: clamp(33px, 8.4vw, 46px); }
+  .career-intro > .career-cv { display: flex; margin: 2px 0 -4px; }
+  .career-record { grid-template-columns: 61px minmax(0, 1fr); gap: 10px; padding: 12px 9px; }
+  .record-date { font-size: 12px; }
+  .record-place, .record-detail { font-size: 13px; }
+  .skill-catalog section { padding-block: 15px; }
+  .collection-heading { margin-block: 16px; }
+}
+
+.contact-sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .86fr); align-items: center; gap: clamp(28px, 6vw, 88px); padding-block: clamp(24px, 5vh, 64px); }
+.scene-layer .contact-invitation h2 { font-size: clamp(52px, 7vw, 108px); letter-spacing: -.075em; margin: 10px 0 18px; line-height: 1; }
+.contact-invitation > p:last-child { max-width: 48ch; color: #c0cadb; font-size: 16px; line-height: 1.65; }
+.contact-book { padding: clamp(16px, 2.1vw, 32px); border-top: 2px solid var(--accent); background: linear-gradient(150deg, rgba(var(--glow), .1), rgba(var(--glow), .015)); }
+.contact-book .contact-form-trigger { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--accent); color: #111720; font-size: 15px; font-weight: 650; border-radius: 5px; }
+.contact-book .contact-form-trigger:hover { background: #eef3f7; }
+.scene-layer .contact-book .contact-links { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 16px; }
+.contact-book .email-link { font-size: clamp(16px, 1.45vw, 21px); overflow-wrap: anywhere; padding-block: 9px; }
+.contact-book .email-link span { margin-left: 3px; }
+.contact-book .copy-button { min-height: 36px; font-size: 12px; }
+.contact-book .copy-status:empty { min-height: 0; padding: 0; }
+.scene-layer .contact-book .contact-meta { display: flex; flex-wrap: wrap; gap: 0 17px; padding: 8px 0 0; margin-top: 14px; border-top: 1px solid var(--line); }
+.contact-book .contact-meta a { display: inline-flex; align-items: center; min-height: 42px; color: #d4deec; font-size: 13px; }
+.contact-book .contact-meta a:hover { color: var(--accent); }
+@media (max-width: 800px) {
+  .contact-sheet { grid-template-columns: 1fr; gap: 20px; }
+  .contact-book { max-width: 540px; }
+}

@@ -55,3 +55,5 @@ L’admin gère également les expériences, formations, compétences et message
 Cloudflare Pages publie le frontend et Render le backend Docker après la CI GitHub Actions. Le build génère des entrées HTML pour `/dev` et `/maintenance`, leurs métadonnées, canonical, Open Graph, `robots.txt` et `sitemap.xml`.
 
 Le certificat [EF SET](https://cert.efset.org/ZL3F62) et le profil [LinkedIn](https://www.linkedin.com/in/nathan-lachery/) sont accessibles via leurs liens publics respectifs.
+
+L’image de la Terre de nuit en page d’accueil provient de la série *Black Marble* de la NASA. [NASA Earth Observatory, Robert Simmon, données Suomi NPP VIIRS](https://science.nasa.gov/earth/earth-observatory/night-lights-2012-the-black-marble-79803/).
