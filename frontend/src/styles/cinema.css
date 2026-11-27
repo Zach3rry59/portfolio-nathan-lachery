@@ -2,7 +2,7 @@ body.cinematic { height: 100dvh; overflow: hidden; }
 .cinema-stage { position: fixed; inset: 0 0 58px; perspective: 1400px; overflow: hidden; outline: none; }
 .scene-layer { position: absolute; inset: 0; transform-origin: 50% 50%; opacity: 0; visibility: hidden; }
 .scene-layer:first-child { opacity: 1; visibility: visible; }
-.scene-reader { height: 100%; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #61718b55 transparent; overscroll-behavior: contain; }
+.scene-reader { touch-action: pan-y pinch-zoom; height: 100%; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #61718b55 transparent; overscroll-behavior: contain; }
 .scene-layer .section { padding: 116px 0 28px; min-height: 100%; display: flex; align-items: center; }
 .scene-layer .section > .container { width: min(1160px, calc(100% - 112px)); }
 .scene-layer .section-label { padding-bottom: 18px; }
@@ -158,4 +158,13 @@ body.cinematic { height: 100dvh; overflow: hidden; }
   .scene-layer .contact-content { padding-top: 36px; }
   .scene-layer .contact-content h2 { font-size: clamp(47px, 13.5vw, 76px); }
   .scene-layer .footer-top { gap: 18px; }
+}
+
+.touch-help { display: none; }
+@media (pointer: coarse) {
+  .cinema-stage { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .timeline-controls { height: calc(76px + env(safe-area-inset-bottom)); padding-top: 23px; padding-bottom: calc(5px + env(safe-area-inset-bottom)); }
+  .wheel-help { display: none; }
+  .touch-help { display: block; position: absolute; inset: 5px 0 auto; text-align: center; color: #b4bfd2; font-size: 11px; line-height: 1.4; }
+  .timeline-controls > button:last-child { margin-right: 0; }
 }

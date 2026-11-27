@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { clamp, remapProgress, scenePose, wheelProgress } from './navigation.js';
+import { attachSceneSwipes } from './scene-swipes.js';
 import { initialScene } from '../../../shared/public-pages.js';
 
 export function useCinema(ids, full, stageRef) {
@@ -101,29 +102,19 @@ export function useCinema(ids, full, stageRef) {
       if (event.key === 'Home') { event.preventDefault(); seek(0); }
       if (event.key === 'End') { event.preventDefault(); seek(state.current.ids.length - 1); }
     }
-    let previousY = null;
-    function touchStart(event) { if (event.touches.length === 1 && !editable(event.target) && !event.target.closest('a,button,summary,.project-carousel')) previousY = event.touches[0].clientY; }
-    function touchMove(event) {
-      if (previousY === null || event.touches.length !== 1) return;
-      const reader = event.target.closest('.scene-reader');
-      if (reader && reader.scrollHeight > reader.clientHeight + 2) return;
-      event.preventDefault();
-      const currentY = event.touches[0].clientY;
-      seek(state.current.target + (previousY - currentY) / 440);
-      previousY = currentY;
-    }
-    const touchEnd = () => { previousY = null; };
     const back = () => navigate(location.hash.slice(1) || initialScene(location.pathname), false);
     addEventListener('wheel', wheel, { passive: false });
     addEventListener('keydown', keyboard);
-    stageRef.current.addEventListener('touchstart', touchStart, { passive: true });
-    const stage = stageRef.current;
-    stage.addEventListener('touchmove', touchMove, { passive: false });
-    stage.addEventListener('touchend', touchEnd);
-    stage.addEventListener('touchcancel', touchEnd);
+    const detachSwipes = attachSceneSwipes(stageRef.current, () => state.current.target, seek);
     addEventListener('popstate', back);
     back();
-    return () => { document.body.classList.remove('cinematic'); removeEventListener('wheel', wheel); removeEventListener('keydown', keyboard); removeEventListener('popstate', back); stage.removeEventListener('touchstart', touchStart); stage.removeEventListener('touchmove', touchMove); stage.removeEventListener('touchend', touchEnd); stage.removeEventListener('touchcancel', touchEnd); };
+    return () => {
+      document.body.classList.remove('cinematic');
+      removeEventListener('wheel', wheel);
+      removeEventListener('keydown', keyboard);
+      removeEventListener('popstate', back);
+      detachSwipes();
+    };
   }, [navigate, seek, step, stageRef]);
   return { active, navigate, step, seek };
 }

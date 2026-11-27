@@ -2,7 +2,7 @@
 
 **Site public : [nathan-lachery.pages.dev](https://nathan-lachery.pages.dev)**
 
-CV interactif à deux profils, Développement et Industrie. La molette vers le haut avance, vers le bas recule, dans un viewport fixe. Les boutons, le clavier et la progression offrent d’autres moyens de navigation.
+CV interactif à deux profils, Développement et Industrie. La molette vers le haut avance, vers le bas recule, dans un viewport fixe. Sur écran tactile, glisser vers la droite ou le haut avance, vers la gauche ou le bas recule. Les boutons, le clavier et la progression offrent d’autres moyens de navigation.
 
 Accès candidature : [Développement](https://nathan-lachery.pages.dev/dev) · [Maintenance industrielle](https://nathan-lachery.pages.dev/maintenance). Chaque entrée ouvre le profil métier avec son CV et un lien de contact. Le parcours Dev présente les applications réalisées. Le parcours Maintenance met en avant les interventions en mécanique, en soudure et en maintenance préventive.
 
