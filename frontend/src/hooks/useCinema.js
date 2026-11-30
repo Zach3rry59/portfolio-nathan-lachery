@@ -73,9 +73,10 @@ export function useCinema(ids, full, stageRef, projectsLoading) {
   const navigate = useCallback((id, updateHistory = true) => {
     const index = state.current.ids.indexOf(id);
     if (index < 0) return;
+    if (id === 'home') stageRef.current?.querySelector('[data-scene="home"] .scene-reader')?.scrollTo({ top: 0, behavior: 'instant' });
     seek(index);
     if (updateHistory) history.pushState(null, '', `#${id}`);
-  }, [seek]);
+  }, [seek, stageRef]);
   const step = useCallback(direction => seek(clamp(Math.round(state.current.target) + direction, 0, state.current.ids.length - 1)), [seek]);
 
   useLayoutEffect(() => { renderRef.current(); runRef.current(); }, [full]);

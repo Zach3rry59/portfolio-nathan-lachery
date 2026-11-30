@@ -42,7 +42,7 @@ export default function App() {
   }
   function select(key) { changeProfile(key, 'profile'); cinema.navigate('profile', false); }
   const scenes = {
-    home: <HeroScene landing={path === '/'} onSelect={select} onNavigate={cinema.navigate}/>,
+    home: <HeroScene onSelect={select} onNavigate={cinema.navigate}/>,
     profile: <ProfileScene project={category === 'dev' ? projects[0] : undefined} profile={profile} profileKey={profileKey} onNavigate={cinema.navigate}/>,
     skills: <SkillsScene profile={profile}/>,
     experience: <JourneyScene profileKey={profileKey} profile={profile} onNavigate={cinema.navigate}/>,
