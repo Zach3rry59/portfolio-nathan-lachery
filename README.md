@@ -35,7 +35,7 @@ Le build frontend est produit dans `frontend/dist`. Docker Compose lance le back
 
 La route `/admin` permet de créer, modifier et supprimer des projets `dev` ou `industry`. Configurer `ADMIN_EMAIL` et générer `ADMIN_PASSWORD_HASH` avec `pnpm run admin:password`. Le mot de passe se saisit dans le terminal sans affichage. Les sessions expirent après une heure, restent uniquement en mémoire dans le navigateur et sont révoquées à la déconnexion.
 
-À partir de deux projets, une carte principale forme un carousel infini, navigable par flèches, clavier et glissement à la souris. Sur mobile, les boutons permettent de parcourir les projets. Les projets suivent leur champ `order` ; les parcours professionnels conservent toujours une chronologie décroissante identique dans les deux profils. Un profil sans projet n’affiche ni scène ni lien Portfolio. Le bouton FX respecte la préférence système puis conserve le choix manuel.
+À partir de deux projets, une carte principale forme un carousel infini, navigable par flèches, clavier ou glissement horizontal à la souris ou au doigt. Les projets suivent leur champ `order` ; les parcours professionnels conservent toujours une chronologie décroissante identique dans les deux profils. Un profil sans projet n’affiche ni scène ni lien Portfolio. Le bouton FX respecte la préférence système puis conserve le choix manuel.
 
 ## Documentation
 
