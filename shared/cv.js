@@ -1,5 +1,42 @@
 import { devSkillAdditions, deliverySkills } from './dev-skills.js';
 
+export const meiDiplomas = [
+  {
+    _id: '200000000000000000000006',
+    date: '2014',
+    title: 'BEP Maintenance des équipements industriels',
+    organization: 'Lycée La Salle Deforest de Lewarde · Douai',
+    detail: 'Brevet d’études professionnelles obtenu en deuxième année du bac pro MEI.',
+  },
+  {
+    _id: '200000000000000000000007',
+    date: '1re année',
+    title: 'CAP — Certificat d’aptitude professionnelle',
+    organization: 'Lycée La Salle Deforest de Lewarde · Douai',
+    detail: 'Diplôme obtenu pendant le bac pro MEI.',
+  },
+];
+
+export const afpiWorkshopSkills = {
+  _id: '300000000000000000000008',
+  category: 'industry',
+  label: '04 / Travaux pratiques à l’AFPI',
+  items: [
+    'Robotique KUKA · déplacements en mode manuel',
+    'Découverte de la création et de la modification d’un programme KUKA',
+    'Branchements électriques',
+    'Couplage d’un moteur triphasé en étoile et en triangle',
+  ],
+};
+
+export const tsmiTraining = {
+  _id: '200000000000000000000001',
+  date: 'En cours',
+  title: 'Technicien supérieur de maintenance industrielle',
+  organization: 'AFPI · Hénin-Beaumont',
+  detail: 'Fin prévue en mai 2027. Le TSMI prépare à intervenir sur les automatismes et les systèmes électromécaniques, pneumatiques, mécaniques et hydrauliques. Il couvre aussi la planification des interventions avec une GMAO et la conduite de projets d’amélioration.',
+};
+
 export const referenceCv = {
   "experiences": [
     {
@@ -25,13 +62,7 @@ export const referenceCv = {
     }
   ],
   "training": [
-    {
-      "_id": "200000000000000000000001",
-      "date": "En cours",
-      "title": "Technicien supérieur de maintenance industrielle",
-      "organization": "AFPI · Hénin-Beaumont",
-      "detail": "TSMI · Fin prévue : mai 2027"
-    },
+    tsmiTraining,
     {
       "_id": "200000000000000000000002",
       "date": "2024",
@@ -59,7 +90,8 @@ export const referenceCv = {
       "title": "Bac professionnel MEI",
       "organization": "Lycée La Salle Deforest de Lewarde · Douai",
       "detail": "Maintenance des équipements industriels"
-    }
+    },
+    ...meiDiplomas,
   ],
   "skills": [
     {
@@ -132,6 +164,7 @@ export const referenceCv = {
         "Bases de données"
       ],
       "category": "industry"
-    }
+    },
+    afpiWorkshopSkills,
   ]
 };

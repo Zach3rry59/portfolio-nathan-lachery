@@ -7,7 +7,7 @@ import { remapProgress } from '../src/hooks/navigation.js';
 test('Both profiles share reverse chronology, including ongoing training first', () => {
   assert.deepEqual(profiles.dev.training, profiles.industrie.training);
   assert.deepEqual(profiles.dev.experiences, profiles.industrie.experiences);
-  assert.deepEqual(profiles.dev.training.map(p=>p.date),['En cours','2024','2022','2016','2015']);
+  assert.deepEqual(profiles.dev.training.map(p=>p.date),['En cours','2024','2022','2016','2015','2014','1re année']);
   assert.deepEqual(newestFirst(profiles.dev.experiences),profiles.dev.experiences);
 });
 test('Carousel loops both ways with exactly the true project count', () => {

@@ -16,7 +16,7 @@ export const profiles = {
     title: ['Maintenance', 'industrielle.'],
     objective: 'Je recherche un poste en maintenance industrielle. Titulaire du bac pro MEI, je prépare le titre de technicien supérieur de maintenance industrielle à l’AFPI de Hénin-Beaumont.',
     skills: referenceCv.skills.filter(group => group.category === 'industry'),
-    skillsNote: 'Acquis du bac professionnel, en cours de consolidation en TSMI.',
+    skillsNote: 'Je consolide mes acquis du bac pro MEI à l’AFPI. Chez COMOTEQ, j’ai remplacé un moteur thermique et réalisé des travaux de soudure. Chez SEVEL NORD, j’ai participé à la maintenance préventive et systématique. Je suis habilitable BR, B2V et BC.',
     experiences: newestFirst(referenceCv.experiences),
     training: newestFirst(referenceCv.training),
     cv: 'Nathan Lachery - Maintenance industrielle - CV professionnel.pdf',
