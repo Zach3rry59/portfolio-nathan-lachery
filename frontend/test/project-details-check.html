@@ -22,8 +22,8 @@ document.querySelector('#run').onclick=async()=>{
  dialog.querySelector('.detail-close').click();await pause();check(!doc.querySelector('dialog.project-detail')&&doc.activeElement.classList.contains('project-open'),'Fermeture et retour du focus');
  const capture=stage.setPointerCapture;stage.setPointerCapture=()=>{};
  try{for(const [type,x] of [['pointerdown',300],['pointermove',210],['pointermove',80],['pointerup',80]])stage.dispatchEvent(new win.PointerEvent(type,{pointerId:7,pointerType:'touch',button:0,isPrimary:true,clientX:x,clientY:420,bubbles:true}));stage.click();}finally{stage.setPointerCapture=capture;}
- await pause();check(doc.querySelector('.project-carousel').dataset.projectIndex==='1'&&!doc.querySelector('dialog.project-detail'),'Swipe tactile simulé : suivant sans ouvrir la fiche');
- stage.querySelector('.project-open').click();await pause();dialog=doc.querySelector('dialog.project-detail');check(dialog?.textContent.includes('Portfolio interactif full-stack'),'Second projet et ouverture après swipe');
+ await pause();check(doc.querySelector('.project-carousel').dataset.projectIndex==='0'&&!doc.querySelector('dialog.project-detail'),'Glissement horizontal ignoré sur mobile');
+ doc.querySelector('[aria-label="Projet suivant"]').click();await pause();stage.querySelector('.project-open').click();await pause();dialog=doc.querySelector('dialog.project-detail');check(dialog?.textContent.includes('Portfolio interactif full-stack'),'Second projet avec le bouton suivant');
  check(!dialog.querySelector('.detail-gallery'),'Galerie absente sans captures');
  check(dialog.scrollWidth===dialog.clientWidth,'Mobile : aucun débordement horizontal');
  dialog.querySelector('.detail-close').click();await pause();

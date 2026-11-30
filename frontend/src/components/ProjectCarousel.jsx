@@ -32,7 +32,7 @@ export default function ProjectCarousel({ projects }) {
     if (!point || point.id !== event.pointerId) return;
     point.dx = event.clientX-point.x; point.dy = event.clientY-point.y;
     if (Math.hypot(point.dx, point.dy) > 8) suppressClick.current = true;
-    if (multiple && Math.abs(point.dx) > Math.abs(point.dy) * 1.3) setDragX(Math.max(-180,Math.min(180,point.dx * .45)));
+    if (event.pointerType !== 'touch' && multiple && Math.abs(point.dx) > Math.abs(point.dy) * 1.3) setDragX(Math.max(-180,Math.min(180,point.dx * .45)));
   }
   function openDetail() {
     if (!locked.current && !suppressClick.current) setDetail({ project:projects[current], returnFocus:stage.current.querySelector('.project-open') });
@@ -42,7 +42,7 @@ export default function ProjectCarousel({ projects }) {
     if (!point || point.id !== event.pointerId) return;
     gesture.current = null;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-    const direction = swipeDirection(point.dx, point.dy, point.width);
+    const direction = event.pointerType === 'touch' ? 0 : swipeDirection(point.dx, point.dy, point.width);
     if (direction) move(direction, dragX); else setDragX(0);
   }
   return <section className="project-carousel" data-carousel-count={projects.length} data-project-index={current} aria-label="Projets" aria-roledescription={multiple ? 'carousel' : undefined} tabIndex={multiple ? 0 : undefined}

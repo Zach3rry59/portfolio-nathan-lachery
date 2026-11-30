@@ -31,7 +31,7 @@ test('Public routes contain a readable profile and crawlable links before JavaSc
       const bytes = await readFile(new URL('../public/apercus/' + fileName, import.meta.url));
       assert.equal(bytes.readUInt16BE(0), 0xffd8);
     }
-    for (const href of ['/dev', '/maintenance']) assert.ok(html.includes('href="' + href + '"'));
+    for (const href of ['/dev', '/maintenance', 'https://cert.efset.org/ZL3F62', 'https://www.linkedin.com/in/nathan-lachery/']) assert.ok(html.includes('href="' + href + '"'));
     assert.doesNotMatch(html, /noindex|<div id="root"><noscript>/);
     const person = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
     assert.equal(person.name, 'Nathan Lachery');

@@ -1,3 +1,4 @@
+import { useAudience } from './hooks/useAudience.js';
 import { useCv } from './hooks/useCv.js';
 import { useEffect, useRef, useState } from 'react';
 import { profiles } from './data/profiles.js';
@@ -13,6 +14,7 @@ import TimelineControls from './components/TimelineControls.jsx';
 import { useProjects } from './hooks/useProjects.js';
 import { profileFromPath, profilePath, publicPages, publicSite } from '../../shared/public-pages.js';
 export default function App() {
+  useAudience();
   const [path, setPath] = useState(() => location.pathname.replace(/\/$/, '') || '/');
   const profileKey = profileFromPath(path);
   const stageRef = useRef(null);
@@ -23,7 +25,7 @@ export default function App() {
   const projects = projectState.projects;
   const hasProjects = projects.length > 0;
   const ids = ['home', 'profile', 'skills', 'experience', 'training', ...(hasProjects ? ['portfolio'] : []), 'contact'];
-  const cinema = useCinema(ids, effects.mode === 'full', stageRef);
+  const cinema = useCinema(ids, effects.mode === 'full', stageRef, projectState.status === 'loading');
   useEffect(() => { document.body.dataset.profile = profileKey; }, [profileKey]);
   useEffect(() => { const back = () => setPath(location.pathname.replace(/\/$/, '') || '/'); addEventListener('popstate', back); return () => removeEventListener('popstate', back); }, []);
   useEffect(() => {

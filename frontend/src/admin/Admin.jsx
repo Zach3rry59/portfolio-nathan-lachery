@@ -1,5 +1,6 @@
+import Audience from './Audience.jsx';
 import ContentManager, { sectionNames } from './ContentManager.jsx';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Login from './Login.jsx';
 import ProjectEditor from './ProjectEditor.jsx';
 import { request } from '../services/api.js';
@@ -16,10 +17,10 @@ export default function Admin() {
     const timer = setTimeout(() => { setSession(null); setProjects([]); }, Math.max(0, new Date(session.expiresAt) - Date.now()));
     return () => clearTimeout(timer);
   }, [session]);
-  async function api(path, options = {}, credentials = session) {
+  const api = useCallback(async (path, options = {}, credentials = session) => {
     try { return await request(path, { ...options, headers: { Authorization: `Bearer ${credentials.token}` } }); }
     catch (failure) { if (failure.status === 401) { setSession(null); setProjects([]); } throw failure; }
-  }
+  }, [session]);
   async function load(credentials = session) {
     const result = await api('/projects', {}, credentials);
     if (result.meta?.source !== 'mongodb') throw new Error('MongoDB est indisponible. Aucun projet modifiable.');
@@ -42,8 +43,8 @@ export default function Admin() {
   async function logout() { try { await api('/auth/logout', { method: 'POST' }); } catch { /* An unreachable server session still expires after one hour. */ } finally { setSession(null); setProjects([]); setEditor(undefined); setError(''); } }
   return <main className="admin-shell"><header className="admin-header"><a href="/">← Retour au portfolio</a>{session && <button onClick={logout}>Se déconnecter</button>}</header>
     {!session ? <Login onLogin={loggedIn}/> : <>
-      <nav className="admin-tabs" aria-label="Sections administration">{Object.entries({projects:'Projets',...sectionNames}).map(([key,label])=><button key={key} aria-current={section===key?'page':undefined} onClick={()=>setSection(key)}>{label}</button>)}</nav>
-      {section!=='projects'?<ContentManager key={section} kind={section} api={api}/>:<>
+      <nav className="admin-tabs" aria-label="Sections administration">{Object.entries({projects:'Projets',...sectionNames,audience:'Statistiques'}).map(([key,label])=><button key={key} aria-current={section===key?'page':undefined} onClick={()=>setSection(key)}>{label}</button>)}</nav>
+      {section==='audience'?<Audience api={api}/>:section!=='projects'?<ContentManager key={section} kind={section} api={api}/>:<>
       <div className="admin-heading"><div><h1>Mes projets</h1><p>{session.email}</p></div><button className="button" disabled={pending} onClick={() => { setEditor(null); setError(''); }}>Créer un projet</button></div>
       <p role="status">{notice || (pending ? 'Opération en cours…' : '')}</p>
       {editor !== undefined ? <ProjectEditor key={editor?._id || 'new'} project={editor} onSave={save} onCancel={() => { setEditor(undefined); setError(''); }} pending={pending} error={error}/> : <section className="admin-panel" aria-label="Liste des projets">

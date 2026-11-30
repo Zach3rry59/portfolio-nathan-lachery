@@ -10,7 +10,7 @@ export default function Login({ onLogin }) {
       form.reset(); onLogin(result);
     } catch (failure) { setError(failure.message); } finally { setPending(false); }
   }
-  return <section className="admin-panel login-panel"><h1>Administration</h1><p>Gestion des projets du portfolio.</p>
+  return <section className="admin-panel login-panel"><h1>Administration</h1><p>Gérez les projets, le parcours, les messages et les statistiques du portfolio.</p>
     <form onSubmit={submit}><fieldset disabled={pending}>
       <label>Email<input name="email" type="email" required autoComplete="username" maxLength={254}/></label>
       <label>Mot de passe<input name="password" type="password" required autoComplete="current-password" maxLength={200}/></label>

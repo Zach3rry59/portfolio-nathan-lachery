@@ -1,3 +1,4 @@
+import { audienceRoutes } from './audience.js';
 import { contentRoutes } from './content.js';
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
@@ -20,6 +21,7 @@ export function apiRoutes(repository, settings) {
   router.post('/projects', auth.requireAdmin, projectValidation, api.createProject);
   router.patch('/projects/:id', auth.requireAdmin, projectIdValidation, projectValidation, api.updateProject);
   router.delete('/projects/:id', auth.requireAdmin, projectIdValidation, api.deleteProject);
+  audienceRoutes(router, repository, auth);
   contentRoutes(router, repository, auth);
   return router;
 }

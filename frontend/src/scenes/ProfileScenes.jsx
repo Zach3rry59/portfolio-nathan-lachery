@@ -39,7 +39,9 @@ export function ProfileScene({ profile, profileKey, project, onNavigate }) {
         <div className="candidate-actions">
           <a className="cv-action" href={`/cv/${profileKey}.pdf`} target="_blank" rel="noopener noreferrer">Consulter mon CV <span>PDF ↗</span></a>
           <a className="contact-action" href="#contact" onClick={follow('contact')}>Me contacter <span aria-hidden="true">→</span></a>
+          <a className="contact-action" href="https://www.linkedin.com/in/nathan-lachery/" target="_blank" rel="noopener noreferrer">Mon LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
+        <Certificate/>
       </div>
       {hasEvidence && <aside className="candidate-evidence" aria-label={project ? 'Projet à découvrir' : 'Expériences sélectionnées'}>
         {project ? <ProjectPreview project={project}/> : <ExperiencePreview entries={entries}/>}

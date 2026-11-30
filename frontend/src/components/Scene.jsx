@@ -4,6 +4,6 @@ export default function Scene({ id, title, caption, children, className = '' }) 
 export function Tags({ items }) { return <div className="tags">{items.map(item => <span key={item}>{item}</span>)}</div>; }
 export function Certificate() {
   return <a className="language-certificate" href="https://cert.efset.org/ZL3F62" target="_blank" rel="noopener noreferrer">
-    <strong>C1</strong><span>Anglais avancé<small>Voir le certificat EF SET ↗</small></span>
+    <strong>C1</strong><span>Anglais avancé · EF SET<small>63/100 · Voir le certificat ↗</small></span>
   </a>;
 }

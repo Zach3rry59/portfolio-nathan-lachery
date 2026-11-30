@@ -40,6 +40,7 @@ function summary(path, page) {
     <p>${escape(page.description)}</p>
     <nav aria-label="Parcours professionnels"><a href="/">Accueil</a> · <a href="/dev">Développement web</a> · <a href="/maintenance">Maintenance industrielle</a></nav>
     <p>${cv}</p>
+    <p><a href="https://cert.efset.org/ZL3F62">Anglais C1 avancé · Certificat EF SET, 63/100</a></p>
     <p><a href="mailto:lachery.nathan59@gmail.com">Contacter Nathan Lachery</a></p>
     <footer><a href="${person.sameAs[0]}">GitHub</a> · <a href="${person.sameAs[1]}">LinkedIn</a></footer>
   </main>`;

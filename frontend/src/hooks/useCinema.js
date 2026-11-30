@@ -3,7 +3,8 @@ import { clamp, remapProgress, scenePose, wheelProgress } from './navigation.js'
 import { attachSceneSwipes } from './scene-swipes.js';
 import { initialScene } from '../../../shared/public-pages.js';
 
-export function useCinema(ids, full, stageRef) {
+export function useCinema(ids, full, stageRef, projectsLoading) {
+  const [awaitingPortfolio, setAwaitingPortfolio] = useState(false);
   const [active, setActive] = useState('home');
   const state = useRef({ ids, value: 0, target: 0, raf: 0, last: 0, announced: '' });
   const fullRef = useRef(full);
@@ -64,6 +65,7 @@ export function useCinema(ids, full, stageRef) {
   }, [idsKey, stageRef]);
 
   const seek = useCallback(value => {
+    setAwaitingPortfolio(false);
     const timeline = state.current;
     timeline.target = clamp(value, 0, timeline.ids.length - 1);
     runRef.current();
@@ -102,7 +104,13 @@ export function useCinema(ids, full, stageRef) {
       if (event.key === 'Home') { event.preventDefault(); seek(0); }
       if (event.key === 'End') { event.preventDefault(); seek(state.current.ids.length - 1); }
     }
-    const back = () => navigate(location.hash.slice(1) || initialScene(location.pathname), false);
+    const back = () => {
+      const id = location.hash.slice(1) || initialScene(location.pathname);
+      if (id === 'portfolio' && !state.current.ids.includes(id)) {
+        navigate('profile', false);
+        setAwaitingPortfolio(true);
+      } else navigate(id, false);
+    };
     addEventListener('wheel', wheel, { passive: false });
     addEventListener('keydown', keyboard);
     const detachSwipes = attachSceneSwipes(stageRef.current, () => state.current.target, seek);
@@ -116,5 +124,14 @@ export function useCinema(ids, full, stageRef) {
       detachSwipes();
     };
   }, [navigate, seek, step, stageRef]);
+  useLayoutEffect(() => {
+    if (!awaitingPortfolio || projectsLoading) return;
+    setAwaitingPortfolio(false);
+    if (location.hash !== '#portfolio') return;
+    const target = state.current.ids.includes('portfolio') ? 'portfolio' : 'contact';
+    if (target === 'contact') history.replaceState(null, '', '#contact');
+    navigate(target, false);
+  }, [awaitingPortfolio, projectsLoading, idsKey, navigate]);
+
   return { active, navigate, step, seek };
 }

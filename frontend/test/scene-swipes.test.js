@@ -24,8 +24,8 @@ function stageFixture({ scrollTop = 0, overflow = 0, carousel = false } = {}) {
   return { fire, positions, reader, detach };
 }
 
-test('un geste suit le doigt, puis avance ou recule d’une seule scène selon son axe', () => {
-  for (const [x, y, next] of [[120, 4, 3], [-120, 4, 1], [4, -120, 3], [4, 120, 1]]) {
+test('un geste suit le doigt, puis avance ou recule d’une seule scène verticalement', () => {
+  for (const [x, y, next] of [[4, -120, 3], [4, 120, 1]]) {
     const { fire, positions } = stageFixture();
     assert.equal(fire('touchmove', x / 2, y / 2), true);
     assert.ok(Math.abs(positions[0] - 2) > 0 && Math.abs(positions[0] - 2) < 1);
@@ -39,8 +39,8 @@ test('un geste court, annulé ou interrompu par un deuxième doigt revient à sa
   for (const [type, count] of [['touchend', 0], ['touchcancel', 0], ['touchstart', 2], ['touchmove', 2]]) {
     const { fire, positions, detach } = stageFixture();
     assert.equal(fire('touchmove', 3), false);
-    fire('touchmove', 20);
-    fire(type, 20, 0, count);
+    fire('touchmove', 0, 20);
+    fire(type, 0, 20, count);
     assert.equal(positions.at(-1), 2);
     detach();
     assert.equal(fire('touchmove', 100), false);
@@ -60,12 +60,12 @@ test('un mouvement vertical commencé en lecture reste natif même en atteignant
   assert.equal(positions.at(-1), 3);
 });
 
-test('la carte garde le geste horizontal et une scène longue peut être quittée par le côté', () => {
-  const card = stageFixture({ carousel: true, overflow: 200 });
-  assert.equal(card.fire('touchmove', 110, -8), false);
-  assert.deepEqual(card.positions, []);
-  const scene = stageFixture({ scrollTop: 50, overflow: 200 });
-  assert.equal(scene.fire('touchmove', 110, -8), true);
-  scene.fire('touchend', 110, -8, 0);
-  assert.equal(scene.positions.at(-1), 3);
+test('le balayage horizontal dans les deux sens laisse le parcours en place', () => {
+  for (const x of [-120, 120]) {
+    const scene = stageFixture({ scrollTop: 50, overflow: 200 });
+    scene.fire('touchmove', x, 8);
+    scene.fire('touchmove', x, 100);
+    scene.fire('touchend', x, 100, 0);
+    assert.deepEqual(scene.positions, []);
+  }
 });

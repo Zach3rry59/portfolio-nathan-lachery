@@ -2,13 +2,13 @@
 
 **Site public : [nathan-lachery.pages.dev](https://nathan-lachery.pages.dev)**
 
-CV interactif à deux profils, Développement et Industrie. La molette vers le haut avance, vers le bas recule, dans un viewport fixe. Sur écran tactile, glisser vers la droite ou le haut avance, vers la gauche ou le bas recule. Les boutons, le clavier et la progression offrent d’autres moyens de navigation.
+CV interactif à deux profils, Développement et Industrie. La molette vers le haut avance, vers le bas recule, dans un viewport fixe. Sur écran tactile, glisser vers le haut avance, vers le bas recule. Les boutons, le clavier et la progression offrent d’autres moyens de navigation.
 
 Accès candidature : [Développement](https://nathan-lachery.pages.dev/dev) · [Maintenance industrielle](https://nathan-lachery.pages.dev/maintenance). Chaque entrée ouvre le profil métier avec son CV et un lien de contact. Le parcours Dev présente les applications réalisées. Le parcours Maintenance met en avant les interventions en mécanique, en soudure et en maintenance préventive.
 
 ## Stack
 
-React, Vite, CSS et Node.js/Express. MongoDB avec Mongoose conserve les projets, les expériences, les formations, les groupes de compétences, les messages de contact et les sessions administrateur. Le backend est conteneurisé avec Docker. Le contenu du CV et un catalogue de secours restent disponibles sans API.
+React, Vite, CSS et Node.js/Express. MongoDB avec Mongoose conserve les projets, les expériences, les formations, les groupes de compétences, les messages de contact, les sessions administrateur et les compteurs d’audience. Le backend est conteneurisé avec Docker. Le contenu du CV et un catalogue de secours restent disponibles sans API.
 
 ## Démarrage
 
@@ -35,7 +35,7 @@ Le build frontend est produit dans `frontend/dist`. Docker Compose lance le back
 
 La route `/admin` permet de créer, modifier et supprimer des projets `dev` ou `industry`. Configurer `ADMIN_EMAIL` et générer `ADMIN_PASSWORD_HASH` avec `pnpm run admin:password`. Le mot de passe se saisit dans le terminal sans affichage. Les sessions expirent après une heure, restent uniquement en mémoire dans le navigateur et sont révoquées à la déconnexion.
 
-À partir de deux projets, une carte principale forme un carousel infini, navigable par flèches, clavier et glissement. Les projets suivent leur champ `order` ; les parcours professionnels conservent toujours une chronologie décroissante identique dans les deux profils. Un profil sans projet n’affiche ni scène ni lien Portfolio. Le bouton FX respecte la préférence système puis conserve le choix manuel.
+À partir de deux projets, une carte principale forme un carousel infini, navigable par flèches, clavier et glissement à la souris. Sur mobile, les boutons permettent de parcourir les projets. Les projets suivent leur champ `order` ; les parcours professionnels conservent toujours une chronologie décroissante identique dans les deux profils. Un profil sans projet n’affiche ni scène ni lien Portfolio. Le bouton FX respecte la préférence système puis conserve le choix manuel.
 
 ## Documentation
 
@@ -57,3 +57,5 @@ Cloudflare Pages publie le frontend et Render le backend Docker après la CI Git
 Le certificat [EF SET](https://cert.efset.org/ZL3F62) et le profil [LinkedIn](https://www.linkedin.com/in/nathan-lachery/) sont accessibles via leurs liens publics respectifs.
 
 L’image de la Terre de nuit en page d’accueil provient de la série *Black Marble* de la NASA. [NASA Earth Observatory, Robert Simmon, données Suomi NPP VIIRS](https://science.nasa.gov/earth/earth-observatory/night-lights-2012-the-black-marble-79803/).
+
+Dans l’administration, l’onglet **Statistiques** affiche les ouvertures des pages publiques et les clics vers les CV, LinkedIn, EF SET et les moyens de contact sur 7 ou 30 jours UTC. La collecte débute à la mise en service. MongoDB conserve un document de compteurs par jour pendant 90 jours. Une visite représente un chargement visible, y compris une actualisation. Les changements de scène et de profil dans la même page ne la recomptent pas.

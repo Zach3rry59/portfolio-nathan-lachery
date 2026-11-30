@@ -9,7 +9,7 @@ document.querySelector('#swipe').onclick=async()=>{
   const before=carousel.dataset.projectIndex;
   for(const [type,x] of [['pointerdown',300],['pointermove',200],['pointermove',100],['pointerup',100]])stage.dispatchEvent(new win.PointerEvent(type,{pointerId:7,pointerType:'touch',button:0,isPrimary:true,clientX:x,clientY:420,bubbles:true}));
   await new Promise(resolve=>setTimeout(resolve,650));
-  document.querySelector('#result').textContent=carousel.dataset.projectIndex!==before?'OK — swipe tactile simulé, projet suivant':'ÉCHEC — swipe';
+  document.querySelector('#result').textContent=carousel.dataset.projectIndex===before?'OK — balayage horizontal ignoré':'ÉCHEC — changement de projet inattendu';
  }finally{stage.setPointerCapture=capture;}
 };
 </script></html>

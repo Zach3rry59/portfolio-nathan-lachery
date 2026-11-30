@@ -23,3 +23,7 @@ Atlas utilise le compte applicatif `portfolio_app`, limité à `readWrite` sur l
 Le MongoDB de Docker Compose est destiné au développement : réseau interne, aucun port MongoDB exposé et volume persistant. Pour une base distante, utiliser Atlas avec authentification et TLS. Les tests d’intégration utilisent exclusivement une base nommée `portfolio_test`, nettoyée après leur exécution. Ils refusent toute autre base.
 
 L’offre Atlas Free ne constitue pas une stratégie de sauvegarde. Avant de stocker des données irremplaçables, prévoir un export chiffré et tester sa restauration. Les sauvegardes peuvent contenir des messages personnels : leur conservation doit rester cohérente avec la politique de confidentialité.
+
+### Compteurs d’audience
+
+La collection `audiencedays` conserve un document par date UTC. Sa clé primaire est la date ISO courte. Les ouvertures de l’accueil et des deux profils ainsi que les clics vers les liens de candidature sont des compteurs numériques, incrémentés atomiquement. L’index TTL sur `expiresAt` permet à MongoDB de les supprimer après 90 jours. L’administration lit les totaux et la série quotidienne sur 7 ou 30 jours.

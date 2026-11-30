@@ -33,3 +33,15 @@
 .admin-content-entry { border-bottom:1px solid #334155; padding:24px 0; overflow-wrap:anywhere; }
 .admin-content-entry:last-child { border-bottom:0; }
 .message-body { white-space:pre-wrap; }
+
+.audience-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; margin-top: 16px; }
+.audience-trend > strong { font-size: clamp(34px, 5vw, 54px); color: #bcf3fa; line-height: 1.2; }
+.audience-trend > span { color: #bac6d8; font-size: 14px; }
+.audience-trend details { margin-top: 16px; }
+.audience-trend summary { cursor: pointer; padding-block: 6px; }
+.audience-bars { display: flex; gap: 3px; height: 76px; align-items: end; border-bottom: 1px solid #556277; margin-block: 15px; }
+.audience-bars i { flex: 1; background: linear-gradient(#93e2f1, #4e89b6); border-radius: 3px 3px 0 0; }
+.audience-counts { margin: 0; }
+.audience-counts div { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #334155; }
+.audience-counts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.admin-actions button[aria-pressed="true"] { color: #0c1a26; background: #a4e4ee; }

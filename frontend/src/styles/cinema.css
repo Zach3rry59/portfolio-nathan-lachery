@@ -168,3 +168,7 @@ body.cinematic { height: 100dvh; overflow: hidden; }
   .touch-help { display: block; position: absolute; inset: 5px 0 auto; text-align: center; color: #b4bfd2; font-size: 11px; line-height: 1.4; }
   .timeline-controls > button:last-child { margin-right: 0; }
 }
+
+@media (pointer: coarse) {
+  .step-glyph { display: inline-block; transform: rotate(-90deg); }
+}
