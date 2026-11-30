@@ -42,3 +42,10 @@ export async function migrateMaintenanceTraining() {
   );
   await CvMigration.updateOne({ _id: migration }, { $setOnInsert: { completedAt: new Date() } }, { upsert: true });
 }
+
+export async function removeCapTraining() {
+  const migration = 'remove-cap-training-v1';
+  if (await CvMigration.exists({ _id: migration })) return;
+  await cvModels.training.deleteOne({ _id: '200000000000000000000007', title: /^CAP\b/i });
+  await CvMigration.updateOne({ _id: migration }, { $setOnInsert: { completedAt: new Date() } }, { upsert: true });
+}

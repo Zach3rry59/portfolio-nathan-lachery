@@ -8,13 +8,6 @@ export const meiDiplomas = [
     organization: 'Lycée La Salle Deforest de Lewarde · Douai',
     detail: 'Brevet d’études professionnelles obtenu en deuxième année du bac pro MEI.',
   },
-  {
-    _id: '200000000000000000000007',
-    date: '1re année',
-    title: 'CAP — Certificat d’aptitude professionnelle',
-    organization: 'Lycée La Salle Deforest de Lewarde · Douai',
-    detail: 'Diplôme obtenu pendant le bac pro MEI.',
-  },
 ];
 
 export const afpiWorkshopSkills = {

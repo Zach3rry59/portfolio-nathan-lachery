@@ -1,4 +1,4 @@
-import { migrateCv, migrateDevSkills, migrateMaintenanceTraining } from "./services/migrate-cv.js";
+import { migrateCv, migrateDevSkills, migrateMaintenanceTraining, removeCapTraining } from "./services/migrate-cv.js";
 import { migrateProjectDetails } from "./services/migrate-project-details.js";
 import { migratePublicDomain } from "./services/migrate-public-domain.js";
 import { migrateProjectCaptures } from "./services/migrate-project-captures.js";
@@ -27,6 +27,7 @@ void connectDatabase(config.mongoUri, async () => {
   await migrateCv();
   await migrateDevSkills();
   await migrateMaintenanceTraining();
+  await removeCapTraining();
   await migrateProjectDetails();
   await migrateProjectCaptures();
   await migratePublicDomain();

@@ -3,7 +3,7 @@ import { request } from '../services/api.js';
 import { referenceCv } from '../../../shared/cv.js';
 import { validCvCatalog } from '../../../shared/cv-validation.js';
 import { newestFirst } from '../data/chronology.js';
-const key='publicCv.v1';
+const key='publicCv.v2';
 function stored(){try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Date.now()-saved.time<7*86400000&&validCvCatalog(saved.data))return saved.data;}catch{/* Stockage facultatif. */}return referenceCv;}
 export function useCv(profile,category){
   const [data,setData]=useState(stored);

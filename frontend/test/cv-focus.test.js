@@ -5,7 +5,7 @@ import { relevantToProfile } from '../src/data/cv-focus.js';
 
 test('les formations conservent leur ordre et le MEI a le même accent que le TSMI et le BTS', () => {
   const dates = profile => referenceCv.training.filter(entry => relevantToProfile(entry, profile)).map(entry => entry.date);
-  assert.deepEqual(dates('industrie'), ['En cours', '2016', '2015', '2014', '1re année']);
+  assert.deepEqual(dates('industrie'), ['En cours', '2016', '2015', '2014']);
   assert.deepEqual(dates('dev'), ['2024', '2022']);
 });
 
