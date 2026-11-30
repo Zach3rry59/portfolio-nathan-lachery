@@ -27,3 +27,5 @@ L’offre Atlas Free ne constitue pas une stratégie de sauvegarde. Avant de sto
 ### Compteurs d’audience
 
 La collection `audiencedays` conserve un document par date UTC. Sa clé primaire est la date ISO courte. Les ouvertures de l’accueil et des deux profils ainsi que les clics vers les liens de candidature sont des compteurs numériques, incrémentés atomiquement. L’index TTL sur `expiresAt` permet à MongoDB de les supprimer après 90 jours. L’administration lit les totaux et la série quotidienne sur 7 ou 30 jours.
+
+La migration `dev-skills-delivery-v1` complète les groupes Dev encore présents et ajoute la rubrique de déploiement. Son marqueur conserve les modifications et suppressions ultérieures effectuées dans l’administration.

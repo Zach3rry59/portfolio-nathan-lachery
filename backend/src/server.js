@@ -1,4 +1,4 @@
-import { migrateCv } from "./services/migrate-cv.js";
+import { migrateCv, migrateDevSkills } from "./services/migrate-cv.js";
 import { migrateProjectDetails } from "./services/migrate-project-details.js";
 import { migratePublicDomain } from "./services/migrate-public-domain.js";
 import { migrateProjectCaptures } from "./services/migrate-project-captures.js";
@@ -25,6 +25,7 @@ server.on("error", async (error) => {
 });
 void connectDatabase(config.mongoUri, async () => {
   await migrateCv();
+  await migrateDevSkills();
   await migrateProjectDetails();
   await migrateProjectCaptures();
   await migratePublicDomain();

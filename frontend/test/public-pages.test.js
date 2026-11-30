@@ -33,6 +33,11 @@ test('Public routes contain a readable profile and crawlable links before JavaSc
     }
     for (const href of ['/dev', '/maintenance', 'https://cert.efset.org/ZL3F62', 'https://www.linkedin.com/in/nathan-lachery/']) assert.ok(html.includes('href="' + href + '"'));
     assert.doesNotMatch(html, /noindex|<div id="root"><noscript>/);
+    if (path === '/') {
+      for (const link of ['/cv/dev.pdf', '/cv/industrie.pdf', 'mailto:lachery.nathan59@gmail.com']) assert.ok(html.includes('href="' + link + '"'));
+      assert.match(html, /application de gestion de clés/);
+      assert.match(html, /remplacement d’un moteur thermique/);
+    }
     const person = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
     assert.equal(person.name, 'Nathan Lachery');
   }

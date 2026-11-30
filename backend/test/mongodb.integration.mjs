@@ -1,4 +1,5 @@
-import { migrateCv } from '../src/services/migrate-cv.js';
+import { devSkillAdditions, deliverySkills } from '../../shared/dev-skills.js';
+import { migrateCv, migrateDevSkills } from '../src/services/migrate-cv.js';
 import { cvModels } from '../src/models/Cv.js';
 import { referenceCv } from '../../shared/cv.js';
 import test from 'node:test';
@@ -37,6 +38,23 @@ test('Real MongoDB: indexes, authentication, CRUD, contact persistence and logou
       for(const [key,value] of Object.entries(entry))if(key!=='_id')assert.deepEqual(row[key],value);
     }
   }
+  // Upgrade an already seeded database, including an edited and a deleted group.
+  const [uiId, apiId, toolsId] = Object.keys(devSkillAdditions);
+  await cvModels.skills.updateOne({ _id: uiId }, { $set: { label: 'Interface personnalisée', items: ['React', 'Compétence personnelle'] } });
+  await cvModels.skills.updateOne({ _id: apiId }, { $set: { category: 'industry', items: ['Groupe reclassé'] } });
+  await cvModels.skills.deleteMany({ _id: { $in: [toolsId, deliverySkills._id] } });
+  await migrateDevSkills();
+  const updatedUi = await cvModels.skills.findById(uiId);
+  assert.equal(updatedUi.label, 'Interface personnalisée');
+  assert.deepEqual([...updatedUi.items], ['React', 'Compétence personnelle', ...devSkillAdditions[uiId]]);
+  assert.deepEqual([...(await cvModels.skills.findById(apiId)).items], ['Groupe reclassé']);
+  assert.equal(await cvModels.skills.findById(toolsId), null);
+  assert.deepEqual([...(await cvModels.skills.findById(deliverySkills._id)).items], deliverySkills.items);
+  await cvModels.skills.deleteOne({ _id: deliverySkills._id });
+  await cvModels.skills.updateOne({ _id: uiId }, { $set: { items: ['React'] } });
+  await migrateDevSkills();
+  assert.equal(await cvModels.skills.findById(deliverySkills._id), null);
+  assert.deepEqual([...(await cvModels.skills.findById(uiId)).items], ['React']);
   const first=referenceCv.experiences[0];
   await cvModels.experiences.updateOne({_id:first._id},{title:'Edition conservée'});
   await cvModels.training.deleteOne({_id:referenceCv.training[0]._id});

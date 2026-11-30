@@ -1,3 +1,5 @@
+import { devSkillAdditions, deliverySkills } from './dev-skills.js';
+
 export const referenceCv = {
   "experiences": [
     {
@@ -68,7 +70,8 @@ export const referenceCv = {
         "TypeScript",
         "JavaScript",
         "HTML / CSS",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        ...devSkillAdditions['300000000000000000000001']
       ],
       "category": "dev"
     },
@@ -81,7 +84,8 @@ export const referenceCv = {
         "API REST",
         "SQL",
         "MySQL / MariaDB",
-        "Socket.io"
+        "Socket.io",
+        ...devSkillAdditions['300000000000000000000002']
       ],
       "category": "dev"
     },
@@ -92,10 +96,12 @@ export const referenceCv = {
         "Git",
         "Agile / Kanban",
         "Authentification",
-        "Droits d’accès"
+        "Droits d’accès",
+        ...devSkillAdditions['300000000000000000000003']
       ],
       "category": "dev"
     },
+    deliverySkills,
     {
       "_id": "300000000000000000000004",
       "label": "01 / Maintenance",

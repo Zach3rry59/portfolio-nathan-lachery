@@ -6,7 +6,7 @@ export const profiles = {
     title: ['Développeur web', 'full-stack junior.'],
     objective: 'Diplômé du titre de concepteur développeur d’applications (niveau 6), je recherche un poste junior pour développer des applications avec React et Node.js.',
     skills: referenceCv.skills.filter(group => group.category === 'dev'),
-    skillsNote: 'De l’interface React aux données, les outils que j’ai utilisés pour développer mes applications.',
+    skillsNote: 'Chez SOFIP, j’ai réalisé une application de gestion de clés avec SQL et Socket.IO. Pour ce portfolio, j’ai conteneurisé l’API avec Docker et déployé le site sur Cloudflare Pages et Render.',
     experiences: newestFirst(referenceCv.experiences),
     training: newestFirst(referenceCv.training),
     cv: "Nathan Lachery - Concepteur développeur d'applications  - CV professionnel.pdf",

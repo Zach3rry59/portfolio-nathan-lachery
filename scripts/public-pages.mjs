@@ -1,5 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { publicPages, publicSite } from '../shared/public-pages.js';
+import { landingEvidence, publicPages, publicSite } from '../shared/public-pages.js';
 
 const dist = new URL('../frontend/dist/', import.meta.url);
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
@@ -42,6 +42,7 @@ function summary(path, page) {
     <p>${cv}</p>
     <p><a href="https://cert.efset.org/ZL3F62">Anglais C1 avancé · Certificat EF SET, 63/100</a></p>
     <p><a href="mailto:lachery.nathan59@gmail.com">Contacter Nathan Lachery</a></p>
+    ${path === '/' ? '<p>' + escape(landingEvidence.dev) + '</p><p>' + escape(landingEvidence.industrie) + '</p>' : ''}
     <footer><a href="${person.sameAs[0]}">GitHub</a> · <a href="${person.sameAs[1]}">LinkedIn</a></footer>
   </main>`;
 }
